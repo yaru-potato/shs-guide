@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senior High School Strands Guide</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&amp;family=Poppins:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Open Sans', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; }
+    
+    .strand-card {
+      transition: all 0.3s ease;
+    }
+    .strand-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .career-card {
+      transition: all 0.3s ease;
+    }
+    .career-card:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    
+    .nav-link {
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover {
+      transform: translateY(-2px);
+    }
+    
+    .quiz-option {
+      transition: all 0.2s ease;
+    }
+    .quiz-option:hover {
+      transform: scale(1.02);
+    }
+    
+    .scroll-smooth {
+      scroll-behavior: smooth;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .floating {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stem: { light: '#E0F2FE', DEFAULT: '#7DD3FC', dark: '#0284C7' },
+            humss: { light: '#F3E8FF', DEFAULT: '#C4B5FD', dark: '#7C3AED' },
+            abm: { light: '#FEF3E2', DEFAULT: '#FDBA74', dark: '#EA580C' },
+            tvl: { light: '#DCFCE7', DEFAULT: '#86EFAC', dark: '#16A34A' },
+            gas: { light: '#FEF9C3', DEFAULT: '#FDE047', dark: '#CA8A04' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 overflow-auto scroll-smooth">
+  <div class="w-full min-h-full"><!-- Navigation -->
+   <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2"><span class="text-2xl">🎓</span> <span class="font-bold text-gray-800 hidden sm:block">SHS Guide</span>
+      </div>
+      <div class="flex items-center gap-1 sm:gap-3 text-sm"><a href="#home" class="nav-link px-2 sm:px-3 py-2 rounded-full hover:bg-blue-100 text-gray-700 font-medium">Home</a> <a href="#strands" class="nav-link px-2 sm:px-3 py-2 rounded-full hover:bg-blue-100 text-gray-700 font-medium">Strands</a> <a href="#compare" class="nav-link px-2 sm:px-3 py-2 rounded-full hover:bg-blue-100 text-gray-700 font-medium">Compare</a> <a href="#quiz" class="nav-link px-2 sm:px-3 py-2 rounded-full hover:bg-blue-100 text-gray-700 font-medium">Quiz</a> <a href="#resources" class="nav-link px-2 sm:px-3 py-2 rounded-full hover:bg-blue-100 text-gray-700 font-medium">Resources</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="relative px-4 py-16 sm:py-24">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="floating mb-6"><span class="text-6xl sm:text-8xl">📚</span>
+     </div>
+     <h1 id="main-title" class="text-6xl sm:text-7xl lg:text-8xl font-extrabold text-gray-800 mb-6 leading-tight">Find Your Perfect <span class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Senior High Strand</span></h1>
+     <p id="subtitle" class="text-2xl sm:text-3xl text-gray-600 mb-10 max-w-2xl mx-auto">A friendly guide to help Grade 10 students explore and choose the academic track that fits their interests, skills, and dreams.</p>
+     <div class="flex flex-wrap justify-center gap-4"><a href="#strands" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105"> Explore Strands ✨ </a> <a href="#quiz" class="px-8 py-4 bg-white text-gray-800 font-semibold rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 border-2 border-gray-200"> Take the Quiz 📝 </a>
+     </div><!-- Strand Preview Pills -->
+     <div class="mt-12 flex flex-wrap justify-center gap-3"><span class="px-4 py-2 bg-stem-light text-stem-dark rounded-full text-sm font-medium">🔬 STEM</span> <span class="px-4 py-2 bg-humss-light text-humss-dark rounded-full text-sm font-medium">📖 HUMSS</span> <span class="px-4 py-2 bg-abm-light text-abm-dark rounded-full text-sm font-medium">💼 ABM</span> <span class="px-4 py-2 bg-tvl-light text-tvl-dark rounded-full text-sm font-medium">🔧 TVL</span> <span class="px-4 py-2 bg-gas-light text-gas-dark rounded-full text-sm font-medium">🌟 GAS</span>
+     </div>
+    </div>
+   </section><!-- Strands Section -->
+   <section id="strands" class="px-4 py-16 bg-white/50">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="text-4xl sm:text-5xl font-bold text-gray-800 mb-4">The Five Academic Strands</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">Each strand is designed to prepare you for specific careers and college courses. Discover what makes each one unique!</p>
+     </div><!-- STEM -->
+     <div class="strand-card mb-8 bg-gradient-to-br from-stem-light to-white rounded-3xl p-6 sm:p-8 shadow-lg border-l-4 border-stem-dark">
+      <div class="flex flex-col lg:flex-row gap-6">
+       <div class="flex-1">
+        <div class="flex items-center gap-3 mb-4"><span class="text-5xl">🔬</span>
+         <div>
+          <h3 class="text-3xl sm:text-4xl font-bold text-stem-dark">STEM</h3>
+          <p class="text-base text-gray-600">Science, Technology, Engineering, and Mathematics</p>
+         </div>
+        </div>
+        <p class="text-lg text-gray-700 mb-6 leading-relaxed">Perfect for students who love solving complex problems, conducting experiments, and understanding how things work. This strand builds strong foundations in scientific inquiry and mathematical reasoning.</p>
+        <div class="mb-6">
+         <h4 class="font-semibold text-gray-800 mb-3 flex items-center gap-2"><span class="w-6 h-6 bg-stem rounded-full flex items-center justify-center text-white text-xs">📚</span> Core Subjects</h4>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Pre-Calculus</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Basic Calculus</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">General Biology</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">General Chemistry</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">General Physics</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Research/Capstone</span>
+         </div>
+        </div>
+       </div>
+       <div class="lg:w-80">
+        <h4 class="font-semibold text-gray-800 mb-3">Career Paths</h4>
+        <div class="grid grid-cols-2 gap-3">
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">👨‍⚕️</span> <span class="text-base font-medium text-gray-700">Doctor</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">👷</span> <span class="text-base font-medium text-gray-700">Engineer</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">👨‍🔬</span> <span class="text-base font-medium text-gray-700">Scientist</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">💻</span> <span class="text-base font-medium text-gray-700">IT Specialist</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- HUMSS -->
+     <div class="strand-card mb-8 bg-gradient-to-br from-humss-light to-white rounded-3xl p-6 sm:p-8 shadow-lg border-l-4 border-humss-dark">
+      <div class="flex flex-col lg:flex-row gap-6">
+       <div class="flex-1">
+        <div class="flex items-center gap-3 mb-4"><span class="text-5xl">📖</span>
+         <div>
+          <h3 class="text-3xl sm:text-4xl font-bold text-humss-dark">HUMSS</h3>
+          <p class="text-base text-gray-600">Humanities and Social Sciences</p>
+         </div>
+        </div>
+        <p class="text-lg text-gray-700 mb-6 leading-relaxed">Ideal for students passionate about understanding human behavior, culture, society, and communication. This strand develops critical thinking, writing, and analytical skills essential for social professions.</p>
+        <div class="mb-6">
+         <h4 class="font-semibold text-gray-800 mb-3 flex items-center gap-2"><span class="w-6 h-6 bg-humss rounded-full flex items-center justify-center text-white text-xs">📚</span> Core Subjects</h4>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Creative Writing</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Philippine Politics</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Introduction to World Religions</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Community Engagement</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Disciplines in Social Sciences</span>
+         </div>
+        </div>
+       </div>
+       <div class="lg:w-80">
+        <h4 class="font-semibold text-gray-800 mb-3">Career Paths</h4>
+        <div class="grid grid-cols-2 gap-3">
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">⚖️</span> <span class="text-base font-medium text-gray-700">Lawyer</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">👩‍🏫</span> <span class="text-base font-medium text-gray-700">Teacher</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">📰</span> <span class="text-base font-medium text-gray-700">Journalist</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">🧠</span> <span class="text-base font-medium text-gray-700">Psychologist</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- ABM -->
+     <div class="strand-card mb-8 bg-gradient-to-br from-abm-light to-white rounded-3xl p-6 sm:p-8 shadow-lg border-l-4 border-abm-dark">
+      <div class="flex flex-col lg:flex-row gap-6">
+       <div class="flex-1">
+        <div class="flex items-center gap-3 mb-4"><span class="text-5xl">💼</span>
+         <div>
+          <h3 class="text-3xl sm:text-4xl font-bold text-abm-dark">ABM</h3>
+          <p class="text-base text-gray-600">Accountancy, Business, and Management</p>
+         </div>
+        </div>
+        <p class="text-lg text-gray-700 mb-6 leading-relaxed">Best for students interested in the world of business, finance, and entrepreneurship. This strand provides knowledge in corporate operations, financial management, and business strategies.</p>
+        <div class="mb-6">
+         <h4 class="font-semibold text-gray-800 mb-3 flex items-center gap-2"><span class="w-6 h-6 bg-abm rounded-full flex items-center justify-center text-white text-xs">📚</span> Core Subjects</h4>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Fundamentals of ABM</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Applied Economics</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Business Finance</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Organization &amp; Management</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Business Ethics</span>
+         </div>
+        </div>
+       </div>
+       <div class="lg:w-80">
+        <h4 class="font-semibold text-gray-800 mb-3">Career Paths</h4>
+        <div class="grid grid-cols-2 gap-3">
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">📊</span> <span class="text-base font-medium text-gray-700">Accountant</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">🚀</span> <span class="text-base font-medium text-gray-700">Entrepreneur</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">🏦</span> <span class="text-base font-medium text-gray-700">Banker</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">📈</span> <span class="text-base font-medium text-gray-700">Marketing Manager</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- TVL -->
+     <div class="strand-card mb-8 bg-gradient-to-br from-tvl-light to-white rounded-3xl p-6 sm:p-8 shadow-lg border-l-4 border-tvl-dark">
+      <div class="flex flex-col lg:flex-row gap-6">
+       <div class="flex-1">
+        <div class="flex items-center gap-3 mb-4"><span class="text-5xl">🔧</span>
+         <div>
+          <h3 class="text-3xl sm:text-4xl font-bold text-tvl-dark">TVL</h3>
+          <p class="text-base text-gray-600">Technical-Vocational-Livelihood</p>
+         </div>
+        </div>
+        <p class="text-lg text-gray-700 mb-6 leading-relaxed">Perfect for hands-on learners who want to develop practical skills for immediate employment. This strand offers various specializations from cooking to computer hardware servicing.</p>
+        <div class="mb-6">
+         <h4 class="font-semibold text-gray-800 mb-3 flex items-center gap-2"><span class="w-6 h-6 bg-tvl rounded-full flex items-center justify-center text-white text-xs">📚</span> Specializations</h4>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Home Economics</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Industrial Arts</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Agri-Fishery Arts</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">ICT</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Cookery</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Automotive</span>
+         </div>
+        </div>
+       </div>
+       <div class="lg:w-80">
+        <h4 class="font-semibold text-gray-800 mb-3">Career Paths</h4>
+        <div class="grid grid-cols-2 gap-3">
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">👨‍🍳</span> <span class="text-base font-medium text-gray-700">Chef</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">🔌</span> <span class="text-base font-medium text-gray-700">Electrician</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">🖥️</span> <span class="text-base font-medium text-gray-700">IT Technician</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-4xl block mb-2">✂️</span> <span class="text-base font-medium text-gray-700">Fashion Designer</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- GAS -->
+     <div class="strand-card mb-8 bg-gradient-to-br from-gas-light to-white rounded-3xl p-6 sm:p-8 shadow-lg border-l-4 border-gas-dark">
+      <div class="flex flex-col lg:flex-row gap-6">
+       <div class="flex-1">
+        <div class="flex items-center gap-3 mb-4"><span class="text-5xl">🌟</span>
+         <div>
+          <h3 class="text-3xl sm:text-4xl font-bold text-gas-dark">GAS</h3>
+          <p class="text-base text-gray-600">General Academic Strand</p>
+         </div>
+        </div>
+        <p class="text-lg text-gray-700 mb-6 leading-relaxed">Great for students who are still exploring their options or want a well-rounded education. This strand provides flexibility and exposes students to subjects from different tracks.</p>
+        <div class="mb-6">
+         <h4 class="font-semibold text-gray-800 mb-3 flex items-center gap-2"><span class="w-6 h-6 bg-gas rounded-full flex items-center justify-center text-white text-xs">📚</span> Core Subjects</h4>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Humanities</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Social Sciences</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Applied Economics</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Organization &amp; Management</span> <span class="px-3 py-1 bg-white rounded-full text-base text-gray-700 shadow-sm">Disaster Readiness</span>
+         </div>
+        </div>
+       </div>
+       <div class="lg:w-80">
+        <h4 class="font-semibold text-gray-800 mb-3">Career Paths</h4>
+        <div class="grid grid-cols-2 gap-3">
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-3xl block mb-2">🎓</span> <span class="text-sm font-medium text-gray-700">Any College Course</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-3xl block mb-2">👮</span> <span class="text-sm font-medium text-gray-700">Public Service</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-3xl block mb-2">✈️</span> <span class="text-sm font-medium text-gray-700">Flight Attendant</span>
+         </div>
+         <div class="career-card bg-white rounded-xl p-4 text-center shadow-sm"><span class="text-3xl block mb-2">🎨</span> <span class="text-sm font-medium text-gray-700">Creative Fields</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Comparison Section -->
+   <section id="compare" class="px-4 py-16">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Compare All Strands</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">See all five strands side by side to help you make an informed decision.</p>
+     </div>
+     <div class="overflow-x-auto">
+      <table class="w-full bg-white rounded-2xl shadow-lg overflow-hidden">
+       <thead>
+        <tr class="bg-gray-800 text-white">
+         <th class="px-4 py-4 text-left font-semibold">Strand</th>
+         <th class="px-4 py-4 text-left font-semibold">Best For</th>
+         <th class="px-4 py-4 text-left font-semibold">Key Skills</th>
+         <th class="px-4 py-4 text-left font-semibold">Top Careers</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr class="border-b border-gray-100 hover:bg-stem-light/30 transition-colors">
+         <td class="px-4 py-4">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-stem-dark"></span> <span class="font-semibold text-stem-dark">STEM</span>
+          </div></td>
+         <td class="px-4 py-4 text-gray-600">Problem solvers, Science enthusiasts</td>
+         <td class="px-4 py-4 text-gray-600">Analytical thinking, Research, Math</td>
+         <td class="px-4 py-4 text-gray-600">Doctor, Engineer, Scientist</td>
+        </tr>
+        <tr class="border-b border-gray-100 hover:bg-humss-light/30 transition-colors">
+         <td class="px-4 py-4">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-humss-dark"></span> <span class="font-semibold text-humss-dark">HUMSS</span>
+          </div></td>
+         <td class="px-4 py-4 text-gray-600">Writers, Communicators, Social advocates</td>
+         <td class="px-4 py-4 text-gray-600">Critical thinking, Writing, Communication</td>
+         <td class="px-4 py-4 text-gray-600">Lawyer, Teacher, Journalist</td>
+        </tr>
+        <tr class="border-b border-gray-100 hover:bg-abm-light/30 transition-colors">
+         <td class="px-4 py-4">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-abm-dark"></span> <span class="font-semibold text-abm-dark">ABM</span>
+          </div></td>
+         <td class="px-4 py-4 text-gray-600">Future business owners, Finance lovers</td>
+         <td class="px-4 py-4 text-gray-600">Financial literacy, Leadership, Marketing</td>
+         <td class="px-4 py-4 text-gray-600">Accountant, Entrepreneur, Banker</td>
+        </tr>
+        <tr class="border-b border-gray-100 hover:bg-tvl-light/30 transition-colors">
+         <td class="px-4 py-4">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tvl-dark"></span> <span class="font-semibold text-tvl-dark">TVL</span>
+          </div></td>
+         <td class="px-4 py-4 text-gray-600">Hands-on learners, Skilled workers</td>
+         <td class="px-4 py-4 text-gray-600">Technical skills, Practical application</td>
+         <td class="px-4 py-4 text-gray-600">Chef, Technician, Designer</td>
+        </tr>
+        <tr class="hover:bg-gas-light/30 transition-colors">
+         <td class="px-4 py-4">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gas-dark"></span> <span class="font-semibold text-gas-dark">GAS</span>
+          </div></td>
+         <td class="px-4 py-4 text-gray-600">Explorers, Multi-interest students</td>
+         <td class="px-4 py-4 text-gray-600">Versatility, Adaptability, General knowledge</td>
+         <td class="px-4 py-4 text-gray-600">Various fields, Public service</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section><!-- Quiz Section -->
+   <section id="quiz" class="px-4 py-16 bg-gradient-to-br from-purple-50 to-blue-50">
+    <div class="max-w-3xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">🎯 Find Your Strand Quiz</h2>
+      <p class="text-gray-600">Answer these quick questions to discover which strand might be the best fit for you!</p>
+     </div>
+     <div id="quiz-container" class="bg-white rounded-3xl shadow-xl p-6 sm:p-8"><!-- Quiz will be rendered here -->
+     </div>
+    </div>
+   </section><!-- Resources Section -->
+   <section id="resources" class="px-4 py-16">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">📚 Official Resources</h2>
+      <p class="text-gray-600">Learn more from official government sources</p>
+     </div>
+     <div class="grid sm:grid-cols-3 gap-6 mb-12"><a href="https://www.deped.gov.ph" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 text-center">
+       <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🏫</span>
+       </div><h3 class="font-bold text-gray-800 mb-2">DepEd</h3><p class="text-sm text-gray-600">Department of Education - K-12 Program Information</p></a> <a href="https://ched.gov.ph" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 text-center">
+       <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🎓</span>
+       </div><h3 class="font-bold text-gray-800 mb-2">CHED</h3><p class="text-sm text-gray-600">Commission on Higher Education - College Course Info</p></a> <a href="https://www.tesda.gov.ph" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 text-center">
+       <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-3xl">🔧</span>
+       </div><h3 class="font-bold text-gray-800 mb-2">TESDA</h3><p class="text-sm text-gray-600">Technical Education - TVL &amp; Skills Training</p></a>
+     </div><!-- Guidance Counselor Contact -->
+     <div class="bg-gradient-to-r from-purple-100 to-blue-100 rounded-2xl p-6 sm:p-8 text-center"><span class="text-4xl block mb-4">💬</span>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">Need More Help?</h3>
+      <p class="text-gray-600 mb-4">Talk to your school's guidance counselor for personalized advice</p>
+      <div class="bg-white rounded-xl p-4 inline-block shadow-sm">
+       <p class="font-semibold text-gray-800" id="counselor-name">Guidance Counselor</p>
+       <p class="text-sm text-gray-600" id="counselor-email">guidance@school.edu.ph</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gray-800 text-white px-4 py-8">
+    <div class="max-w-4xl mx-auto text-center">
+     <p class="text-gray-400 mb-2">Senior High School Strands Guide</p>
+     <p class="text-sm text-gray-500">Information based on DepEd K-12 Curriculum • For educational purposes</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: 'Find Your Perfect Senior High Strand',
+      subtitle: 'A friendly guide to help Grade 10 students explore and choose the academic track that fits their interests, skills, and dreams.',
+      counselor_name: 'Guidance Counselor',
+      counselor_email: 'guidance@school.edu.ph',
+      background_color: '#f8fafc',
+      surface_color: '#ffffff',
+      text_color: '#1e293b',
+      primary_color: '#7c3aed',
+      secondary_color: '#3b82f6'
+    };
+
+    // Quiz data
+    const quizQuestions = [
+      {
+        question: "What type of activities do you enjoy most?",
+        options: [
+          { text: "Solving math problems and science experiments", strand: "STEM" },
+          { text: "Reading, writing, and debating", strand: "HUMSS" },
+          { text: "Planning businesses and managing money", strand: "ABM" },
+          { text: "Building things and hands-on work", strand: "TVL" },
+          { text: "A bit of everything!", strand: "GAS" }
+        ]
+      },
+      {
+        question: "Which subject do you find most interesting?",
+        options: [
+          { text: "Physics, Chemistry, or Biology", strand: "STEM" },
+          { text: "History, Literature, or Philosophy", strand: "HUMSS" },
+          { text: "Economics or Business Studies", strand: "ABM" },
+          { text: "Computer or Practical Arts", strand: "TVL" },
+          { text: "I like many subjects equally", strand: "GAS" }
+        ]
+      },
+      {
+        question: "What's your dream career?",
+        options: [
+          { text: "Doctor, Engineer, or Scientist", strand: "STEM" },
+          { text: "Lawyer, Teacher, or Writer", strand: "HUMSS" },
+          { text: "Business owner or Accountant", strand: "ABM" },
+          { text: "Chef, Technician, or Designer", strand: "TVL" },
+          { text: "I'm still exploring options", strand: "GAS" }
+        ]
+      },
+      {
+        question: "How do you prefer to learn?",
+        options: [
+          { text: "Through experiments and logical reasoning", strand: "STEM" },
+          { text: "Through reading and discussions", strand: "HUMSS" },
+          { text: "Through real-world business cases", strand: "ABM" },
+          { text: "Through practical, hands-on training", strand: "TVL" },
+          { text: "Through a variety of methods", strand: "GAS" }
+        ]
+      },
+      {
+        question: "What describes you best?",
+        options: [
+          { text: "Analytical and curious about how things work", strand: "STEM" },
+          { text: "Expressive and passionate about social issues", strand: "HUMSS" },
+          { text: "Ambitious and interested in finance", strand: "ABM" },
+          { text: "Practical and skilled with tools", strand: "TVL" },
+          { text: "Flexible and open to new experiences", strand: "GAS" }
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    let scores = { STEM: 0, HUMSS: 0, ABM: 0, TVL: 0, GAS: 0 };
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      
+      if (currentQuestion < quizQuestions.length) {
+        const q = quizQuestions[currentQuestion];
+        container.innerHTML = `
+          <div class="fade-in-up">
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-sm font-medium text-gray-500">Question ${currentQuestion + 1} of ${quizQuestions.length}</span>
+              <div class="flex gap-1">
+                ${quizQuestions.map((_, i) => `
+                  <div class="w-2 h-2 rounded-full ${i <= currentQuestion ? 'bg-purple-600' : 'bg-gray-200'}"></div>
+                `).join('')}
+              </div>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-6">${q.question}</h3>
+            <div class="space-y-3">
+              ${q.options.map((opt, i) => `
+                <button onclick="selectAnswer('${opt.strand}')" class="quiz-option w-full text-left px-5 py-4 rounded-xl border-2 border-gray-200 hover:border-purple-400 hover:bg-purple-50 transition-all font-medium text-gray-700">
+                  ${opt.text}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        showResults();
+      }
+    }
+
+    function selectAnswer(strand) {
+      scores[strand]++;
+      currentQuestion++;
+      renderQuiz();
+    }
+
+    function showResults() {
+      const container = document.getElementById('quiz-container');
+      const winner = Object.entries(scores).reduce((a, b) => a[1] > b[1] ? a : b)[0];
+      
+      const strandInfo = {
+        STEM: { color: 'stem', emoji: '🔬', name: 'STEM', desc: 'Science, Technology, Engineering, and Mathematics' },
+        HUMSS: { color: 'humss', emoji: '📖', name: 'HUMSS', desc: 'Humanities and Social Sciences' },
+        ABM: { color: 'abm', emoji: '💼', name: 'ABM', desc: 'Accountancy, Business, and Management' },
+        TVL: { color: 'tvl', emoji: '🔧', name: 'TVL', desc: 'Technical-Vocational-Livelihood' },
+        GAS: { color: 'gas', emoji: '🌟', name: 'GAS', desc: 'General Academic Strand' }
+      };
+
+      const info = strandInfo[winner];
+      
+      container.innerHTML = `
+        <div class="fade-in-up text-center">
+          <div class="text-6xl mb-4">${info.emoji}</div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">Your Best Match:</h3>
+          <div class="inline-block px-6 py-3 bg-${info.color}-light rounded-full mb-4">
+            <span class="text-xl font-bold text-${info.color}-dark">${info.name}</span>
+          </div>
+          <p class="text-gray-600 mb-6">${info.desc}</p>
+          
+          <div class="bg-gray-50 rounded-xl p-4 mb-6">
+            <h4 class="font-semibold text-gray-800 mb-3">Your Score Breakdown:</h4>
+            <div class="space-y-2">
+              ${Object.entries(scores).map(([strand, score]) => `
+                <div class="flex items-center gap-3">
+                  <span class="w-16 text-sm font-medium text-gray-600">${strand}</span>
+                  <div class="flex-1 bg-gray-200 rounded-full h-3">
+                    <div class="bg-${strandInfo[strand].color}-dark h-3 rounded-full transition-all" style="width: ${(score / quizQuestions.length) * 100}%"></div>
+                  </div>
+                  <span class="text-sm text-gray-500">${score}/${quizQuestions.length}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <button onclick="resetQuiz()" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full hover:shadow-lg transition-all">
+            Take Quiz Again 🔄
+          </button>
+        </div>
+      `;
+    }
+
+    function resetQuiz() {
+      currentQuestion = 0;
+      scores = { STEM: 0, HUMSS: 0, ABM: 0, TVL: 0, GAS: 0 };
+      renderQuiz();
+    }
+
+    // Element SDK integration
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('main-title');
+      const subtitle = document.getElementById('subtitle');
+      const counselorName = document.getElementById('counselor-name');
+      const counselorEmail = document.getElementById('counselor-email');
+      
+      if (mainTitle) {
+        const titleText = config.main_title || defaultConfig.main_title;
+        mainTitle.innerHTML = titleText.replace('Senior High Strand', '<span class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Senior High Strand</span>');
+      }
+      if (subtitle) subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+      if (counselorName) counselorName.textContent = config.counselor_name || defaultConfig.counselor_name;
+      if (counselorEmail) counselorEmail.textContent = config.counselor_email || defaultConfig.counselor_email;
+      
+      // Apply colors
+      document.body.style.setProperty('--bg-color', config.background_color || defaultConfig.background_color);
+      document.body.style.setProperty('--surface-color', config.surface_color || defaultConfig.surface_color);
+      document.body.style.setProperty('--text-color', config.text_color || defaultConfig.text_color);
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => { config.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => { config.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['subtitle', config.subtitle || defaultConfig.subtitle],
+        ['counselor_name', config.counselor_name || defaultConfig.counselor_name],
+        ['counselor_email', config.counselor_email || defaultConfig.counselor_email]
+      ]);
+    }
+
+    // Initialize
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    // Initialize quiz
+    renderQuiz();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d433c7202cf4ee8',t:'MTc3MjE0ODY4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
